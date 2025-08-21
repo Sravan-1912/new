@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Global Certifications — Candidate Portal</title>
+  <meta name="description" content="Google Global Certifications — Candidate Portal">
+  <style>
+    html, body { height:100%; margin:0; font-family:system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; background:#0b0c10; color:#e5e7eb; }
+    .wrap { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; gap:18px; text-align:center; padding:24px; }
+    .spinner {
+      width:56px; height:56px; border-radius:50%;
+      border:6px solid rgba(255,255,255,.15);
+      border-top-color:#e5e7eb; animation:spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .title { font-size:20px; font-weight:600; letter-spacing:.2px; }
+    .sub { font-size:14px; opacity:.8; }
+    .progress { width:220px; height:8px; background:rgba(255,255,255,.08); border-radius:999px; overflow:hidden; position:relative; }
+    .bar { position:absolute; inset:0; background:linear-gradient(90deg, rgba(255,255,255,.0), rgba(255,255,255,.55), rgba(255,255,255,.0)); animation: shimmer 1.8s infinite; }
+    @keyframes shimmer { 0% { left:-60%; width:40%; } 50% { left:20%; width:60%; } 100% { left:110%; width:40%; } }
+    .muted { font-size:12px; opacity:.55; }
+    .link { font-size:12px; opacity:.6; text-decoration:none; color:#9ca3af; }
+    .link:hover { opacity:.9; }
+  </style>
+  <!-- Harmless prank page: shows perpetual loading and never completes. No tracking, no data collection, no brand logos. -->
+</head>
+<body>
+  <div class="wrap">
+    <div class="spinner" aria-label="Loading"></div>
+    <div class="title">Google Global Certifications — Candidate Portal</div>
+    <div class="sub" id="status">Verifying eligibility &amp; session…</div>
+    <div class="progress"><div class="bar"></div></div>
+    <div class="muted" id="eta">Estimated time: calculating…</div>
+    <a class="link" href="#" onclick="event.preventDefault()">Need help?</a>
+  </div>
+  <script>
+    // Forever-changing status messages to feel alive, but never finish.
+    const msgs = [
+      "Verifying eligibility & session…",
+      "Checking exam window availability…",
+      "Syncing credentials…",
+      "Fetching candidate profile…",
+      "Loading certification catalogue…",
+      "Preparing secure environment…",
+      "Contacting assessment servers…",
+      "Finalizing…",
+      "Re-checking session integrity…",
+      "Re-trying…"
+    ];
+    const statusEl = document.getElementById('status');
+    const etaEl = document.getElementById('eta');
+    let i = 0, t = 15;
+    setInterval(() => {
+      statusEl.textContent = msgs[i % msgs.length];
+      i++;
+    }, 1800);
+    setInterval(() => {
+      t += Math.floor(Math.random()*3); // ETA keeps creeping up
+      etaEl.textContent = "Estimated time: " + t + " seconds…";
+    }, 2000);
+    // Prevent accidental completion via back/forward cache
+    window.addEventListener('beforeunload', e => { e.preventDefault(); e.returnValue = ''; });
+  </script>
+</body>
+</html>
